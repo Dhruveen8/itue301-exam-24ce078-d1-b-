@@ -1,0 +1,2 @@
+const jwt=require('jsonwebtoken');
+module.exports=(req,res,next)=>{try{const token=req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];if(!token) return res.status(401).json({success:false,message:'Authentication required'});const payload=jwt.verify(token,process.env.JWT_SECRET);req.user={id:payload.id,role:payload.role};next();}catch{res.status(401).json({success:false,message:'Invalid or expired token'});}};

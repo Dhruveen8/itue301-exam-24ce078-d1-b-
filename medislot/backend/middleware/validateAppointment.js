@@ -1,0 +1,4 @@
+const mongoose=require('mongoose');const {slots}=require('../models');
+module.exports=(req,res,next)=>{const {doctorId,date,timeSlot,visitType='in-person'}=req.body;const parsed=new Date(date);
+if(!mongoose.isValidObjectId(doctorId)||!/^\d{4}-\d{2}-\d{2}$/.test(date||'')||Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==date||parsed<new Date(new Date().toISOString().slice(0,10))||!slots.includes(timeSlot)||!['in-person','video'].includes(visitType))return res.status(400).json({success:false,message:'Invalid doctor, date, time slot or visit type'});
+req.bookingDate=parsed;next();};

@@ -1,0 +1,2 @@
+const events=require('../events/appointmentEvents');
+events.on('appointment-booked',async info=>{try{console.log('[REMINDER] start',new Date().toISOString(),info);await new Promise(resolve=>setTimeout(resolve,2000));console.log('[REMINDER] done',new Date().toISOString(),info.appointmentNo);}catch(error){console.error('[REMINDER] error',error);}});
