@@ -1,1 +1,2 @@
+import React from 'react';
 import{Link}from'react-router-dom';import{useAuth}from'../AuthContext';export default function NavBar(){const{token,role,logout}=useAuth();return <nav><Link to="/">MediSlot</Link>{token&&<><Link to="/book">Book</Link><Link to="/my-appointments">My appointments</Link>{role==='doctor'&&<Link to="/doctor">Doctor panel</Link>}<button onClick={logout}>Log out</button></>}</nav>}

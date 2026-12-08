@@ -7,8 +7,11 @@ Use Node.js 20+ and MongoDB. In backend, run `npm install`, copy `.env.example` 
 Eight routes at /api/v1 cover register, login, doctor list and availability, booking, patient list, cancellation and status transitions. This is Richardson level 2 because endpoints use resource URLs, HTTP methods and status codes.
 
 ## Evidence to record
-Build before lazy loading | main JS size: pending measurement
-Build after lazy loading | main JS size: pending measurement
+| Build | Main JS | Gzip |
+|---|---:|---:|
+| Eager DoctorPanel | 236.56 kB | 75.63 kB |
+| Lazy DoctorPanel | 236.53 kB | 75.66 kB |
+Measured locally using existing Vite 8.2.1 and existing React dependencies because npm downloads were unavailable. Declared package versions still need a clean install verification. Lazy build emits DoctorPanel-C6AGdQ2t.js at 0.22 kB (0.18 kB gzip).
 Capture the DoctorPanel chunk in the Vite build and in DevTools Network with Slow 3G when opening /doctor.
 
 Cache GET /api/v1/doctors in Postman six times, alternating three MISS requests after TTL expiry or invalidation with three HIT requests. Record elapsed times:
